@@ -78,15 +78,27 @@ jobs:
               source = temp
 
           for item in source.iterdir():
-              destination = root / item.name
+    destination = root / item.name
 
-              if destination.exists():
-                  if destination.is_dir():
-                      shutil.rmtree(destination)
-                  else:
-                      destination.unlink()
+    if item.is_dir():
+        if destination.exists() and not destination.is_dir():
+            raise RuntimeError(
+                f"Conflit : {destination} est un fichier."
+            )
 
-              shutil.move(str(item), str(destination))
+        shutil.copytree(
+            item,
+            destination,
+            dirs_exist_ok=True
+        )
+
+    else:
+        if destination.exists() and destination.is_dir():
+            raise RuntimeError(
+                f"Conflit : {destination} est un dossier."
+            )
+
+        shutil.copy2(item, destination)
 
           shutil.rmtree(temp)
           archive.unlink()

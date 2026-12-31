@@ -1,4 +1,3 @@
-
 name: Extraction automatique ZIP
 
 on:
@@ -24,7 +23,6 @@ jobs:
         shell: bash
         run: |
           python3 <<'PY'
-          import os
           import zipfile
           import shutil
           from pathlib import Path
@@ -50,7 +48,11 @@ jobs:
 
           archive = archives[0]
           temp = root / "__zip_extraction_temp__"
-          temp.mkdir(exist_ok=True)
+
+          if temp.exists():
+              shutil.rmtree(temp)
+
+          temp.mkdir()
 
           print(f"Extraction de : {archive.name}")
 
@@ -62,6 +64,7 @@ jobs:
                       raise RuntimeError("Chemin ZIP dangereux détecté.")
 
                   parts = Path(info.filename).parts
+
                   if ".git" in parts or ".github" in parts:
                       raise RuntimeError(
                           "Le ZIP ne doit pas remplacer les fichiers GitHub."
@@ -77,28 +80,29 @@ jobs:
           else:
               source = temp
 
+          # Copier les fichiers sans supprimer les dossiers existants.
           for item in source.iterdir():
-    destination = root / item.name
+              destination = root / item.name
 
-    if item.is_dir():
-        if destination.exists() and not destination.is_dir():
-            raise RuntimeError(
-                f"Conflit : {destination} est un fichier."
-            )
+              if item.is_dir():
+                  if destination.exists() and not destination.is_dir():
+                      raise RuntimeError(
+                          f"Conflit : {destination} est un fichier."
+                      )
 
-        shutil.copytree(
-            item,
-            destination,
-            dirs_exist_ok=True
-        )
+                  shutil.copytree(
+                      item,
+                      destination,
+                      dirs_exist_ok=True
+                  )
 
-    else:
-        if destination.exists() and destination.is_dir():
-            raise RuntimeError(
-                f"Conflit : {destination} est un dossier."
-            )
+              else:
+                  if destination.exists() and destination.is_dir():
+                      raise RuntimeError(
+                          f"Conflit : {destination} est un dossier."
+                      )
 
-        shutil.copy2(item, destination)
+                  shutil.copy2(item, destination)
 
           shutil.rmtree(temp)
           archive.unlink()
@@ -111,6 +115,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+
           if ! git diff --cached --quiet; then
             git commit -m "Extraction automatique du fichier ZIP"
             git push

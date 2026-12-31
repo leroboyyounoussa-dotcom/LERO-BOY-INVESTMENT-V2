@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111"><meta name="description" content="Achetez et vendez facilement au Niger avec LERO BOY INVESTMENT.">
+<title>LERO BOY INVESTMENT</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">LERO BOY <span>INVESTMENT</span></a><nav><a href="#annonces">Annonces</a><a href="#publier">Vendre</a><button id="authOpen" class="outline">Connexion</button></nav></header>
+<main>
+<section class="hero"><div><p class="eyebrow">LE MARCHÉ EN LIGNE DU NIGER</p><h1>Achetez et vendez<br><em>en toute simplicité.</em></h1><p>Découvrez des annonces et contactez directement les vendeurs.</p><a class="primary" href="#annonces">Explorer les annonces</a></div><div class="hero-mark">LB<span>✦</span></div></section>
+<section class="searchbar"><input id="search" aria-label="Rechercher un produit" placeholder="Que recherchez-vous ?"><select id="category" aria-label="Catégorie"><option value="">Toutes les catégories</option></select><button id="searchBtn" class="primary">Rechercher</button></section>
+<section id="annonces"><div class="section-head"><div><p class="eyebrow">À DÉCOUVRIR</p><h2>Annonces récentes</h2></div><span id="count">Chargement…</span></div><div id="products" class="products"><p>Chargement des annonces…</p></div></section>
+<section id="publier" class="sell"><div><p class="eyebrow">TU AS QUELQUE CHOSE À VENDRE ?</p><h2>Publie ton annonce.</h2><p>Crée ton compte puis présente ton produit aux acheteurs.</p></div><button class="primary" id="sellBtn">+ Publier un produit</button></section>
+</main>
+<footer>© <span id="year"></span> LERO BOY INVESTMENT · Niger</footer>
+<dialog id="authDialog"><button class="close" id="closeDialog" aria-label="Fermer">×</button><h2 id="formTitle">Connexion</h2><form id="authForm">
+<label id="nameLabel" hidden>Nom complet<input name="full_name" autocomplete="name"></label>
+<label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+<label id="whatsLabel" hidden>WhatsApp<input name="whatsapp" autocomplete="tel"></label>
+<label>Mot de passe<input name="password" type="password" required minlength="10" autocomplete="current-password"></label>
+<button class="primary full" type="submit" id="submitAuth">Se connecter</button></form><p id="authError" class="error" role="alert"></p><button class="text-button" id="switchAuth">Créer un compte</button></dialog>
+<script src="/app.js" defer></script>
+</body></html>
